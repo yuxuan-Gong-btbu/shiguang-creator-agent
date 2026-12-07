@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reply": {
+      "type": "string"
+    },
+    "activities": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "date": { "type": "string" },
+          "location": { "type": "string" },
+          "category": { "type": "string" },
+          "duration": { "type": "string" },
+          "cost": { "type": "string" },
+          "source": { "type": "string" },
+          "detail": { "type": "string" },
+          "participationStatus": { "type": "string" },
+          "applicationWindow": { "type": "string" },
+          "lowPressurePlan": { "type": "string" },
+          "matchAssessment": { "type": "string" },
+          "costAssessment": { "type": "string" },
+          "outputAssessment": { "type": "string" },
+          "decision": { "type": "string" },
+          "quietModeCompatible": { "type": "boolean" }
+        },
+        "required": ["title", "date", "location", "category", "duration", "cost", "source", "detail", "participationStatus", "applicationWindow", "lowPressurePlan", "matchAssessment", "costAssessment", "outputAssessment", "decision", "quietModeCompatible"]
+      }
+    },
+    "planUpdates": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "planID": { "type": "string" },
+          "title": { "type": "string" },
+          "format": { "type": "string" },
+          "stage": { "type": "string" },
+          "targetDate": { "type": "string" },
+          "angle": { "type": "string" },
+          "shots": { "type": "array", "maxItems": 8, "items": { "type": "string" } },
+          "draft": { "type": "string" },
+          "exerciseTitle": { "type": "string" },
+          "exerciseSkill": { "type": "string" },
+          "exerciseMinutes": { "type": "integer" },
+          "exerciseInstruction": { "type": "string" }
+        },
+        "required": ["planID", "title", "format", "stage", "targetDate", "angle", "shots", "draft", "exerciseTitle", "exerciseSkill", "exerciseMinutes", "exerciseInstruction"]
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "planID": { "type": "string" },
+          "summary": { "type": "string" },
+          "trafficPattern": { "type": "string" },
+          "attribution": { "type": "string" },
+          "nextAction": { "type": "string" },
+          "constraints": { "type": "string" }
+        },
+        "required": ["planID", "summary", "trafficPattern", "attribution", "nextAction", "constraints"]
+      }
+    }
+  },
+  "required": ["reply", "activities", "planUpdates", "reviews"]
+}
